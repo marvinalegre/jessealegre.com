@@ -1,12 +1,104 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
-	</head>
-	<body>
-		<h1 id="heading">Hello, World!</h1>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jesse Alegre</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+      }
+
+      .hero {
+        background-image: url("./images/background.jpg");
+        background-size: cover; /* Fill the element */
+        background-position: center; /* Center the image */
+        background-repeat: no-repeat;
+        min-height: 400px;
+      }
+
+      h1 {
+        color: white;
+        font-weight: 200;
+        padding-left: 2rem;
+      }
+
+      .line-container {
+        margin-top: -1.2rem;
+        position: relative;
+        width: 50%;
+      }
+
+      .left-hr {
+        margin: 0;
+        border: 0;
+        height: 1px;
+        background: white;
+      }
+
+      .square {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        background: white;
+        transform: translate(50%, -50%);
+      }
+
+      .side-nav {
+        width: 220px;
+        height: 100vh;
+
+        background-color: rgba(254, 200, 49, 0.75);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.4rem;
+
+        padding: 2rem;
+        padding-right: 0;
+        box-sizing: border-box;
+      }
+
+      .side-nav a {
+        color: black;
+        text-decoration: none;
+        font-size: 1.6rem;
+        font-weight: bold;
+
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+        padding-left: 0.1rem;
+      }
+
+      .o {
+        background-color: #f2c831;
+        opacity: 85%;
+      }
+    </style>
+  </head>
+  <body class="hero">
+    <header>
+      <h1 id="heading">jessealegre.com</h1>
+    </header>
+
+    <div class="line-container">
+      <hr class="left-hr" />
+      <span class="square"></span>
+    </div>
+
+    <nav class="side-nav">
+      <a href="#" class="o">Profile</a>
+      <a href="#" style="padding-top: 2rem; opacity: 85%">Portfolio</a>
+      <a href="#" class="o">Food</a>
+      <a href="#" class="o">Product</a>
+      <a href="#" class="o">Travel</a>
+      <a href="#" class="o">Landscape</a>
+      <a href="#" class="o">Architectural</a>
+    </nav>
+  </body>
 </html>

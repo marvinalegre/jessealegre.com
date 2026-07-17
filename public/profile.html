@@ -13,6 +13,14 @@
         background-color: #dbdbdb;
       }
 
+      body.loading {
+        visibility: hidden;
+      }
+
+      body.loaded {
+        visibility: visible;
+      }
+
       p {
         text-indent: 2rem;
         text-align: justify;
@@ -94,7 +102,7 @@
       }
     </style>
   </head>
-  <body class="hero">
+  <body class="hero loading">
     <a class="back-button" href="/">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -144,5 +152,12 @@
         </p>
       </div>
     </main>
+
+    <script>
+      window.addEventListener("load", () => {
+        document.body.classList.remove("loading");
+        document.body.classList.add("loaded");
+      });
+    </script>
   </body>
 </html>

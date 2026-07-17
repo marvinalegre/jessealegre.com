@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jesse Alegre</title>
 
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
     <style>
       body {
         font-family: Arial;
@@ -19,10 +24,32 @@
         min-height: 400px;
       }
 
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0 2rem;
+      }
+
       h1 {
         color: white;
         font-weight: 200;
-        padding-left: 2rem;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.35rem;
+      }
+
+      .social-links a:hover {
+        text-decoration: underline;
       }
 
       .line-container {
@@ -83,7 +110,16 @@
   </head>
   <body class="hero">
     <header>
-      <h1 id="heading">jessealegre.com</h1>
+      <h1>jessealegre.com</h1>
+
+      <div class="social-links">
+        <a href="https://www.instagram.com/jessartcam"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a href="https://www.facebook.com/jessealegre"
+          ><i class="fa-brands fa-facebook"></i
+        ></a>
+      </div>
     </header>
 
     <div class="line-container">

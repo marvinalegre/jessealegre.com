@@ -65,6 +65,30 @@
         background: #eee;
       }
 
+      .modal {
+        display: none;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(255, 255, 255, 0.5);
+
+        justify-content: center;
+        align-items: center;
+
+        z-index: 1000;
+      }
+
+      .modal.open {
+        display: flex;
+      }
+
+      .modal img {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+      }
+
       @media (max-width: 1024px) {
         .content {
           flex-direction: column;
@@ -82,7 +106,7 @@
       }
     </style>
   </head>
-  <body class="hero loading">
+  <body class="loading">
     <nav>
       <a class="back-button" href="/">
         <svg
@@ -102,20 +126,44 @@
     </nav>
 
     <main class="content">
-      <img src="./images/food/1.jpeg" />
-      <img src="./images/food/2.jpeg" />
-      <img src="./images/food/3.jpeg" />
-      <img src="./images/food/4.jpeg" />
-      <img src="./images/food/5.jpeg" />
-      <img src="./images/food/6.jpeg" />
-      <img src="./images/food/7.jpeg" />
-      <img src="./images/food/8.jpeg" />
+      <img src="./images/food/square/1.jpeg" />
+      <img src="./images/food/square/2.jpeg" />
+      <img src="./images/food/square/3.jpeg" />
+      <img src="./images/food/square/4.jpeg" />
+      <img src="./images/food/square/5.jpeg" />
+      <img src="./images/food/square/6.jpeg" />
+      <img src="./images/food/square/7.jpeg" />
+      <img src="./images/food/square/8.jpeg" />
     </main>
+
+    <div id="modal" class="modal">
+      <img id="modalImage" src="" alt="" />
+    </div>
 
     <script>
       window.addEventListener("load", () => {
         document.body.classList.remove("loading");
         document.body.classList.add("loaded");
+      });
+
+      const modal = document.getElementById("modal");
+      const modalImage = document.getElementById("modalImage");
+
+      document.querySelectorAll(".content img").forEach((img) => {
+        img.addEventListener("click", () => {
+          modalImage.src = img.src.replace("square", "full");
+          modal.classList.add("open");
+        });
+      });
+
+      modal.addEventListener("click", () => {
+        modal.classList.remove("open");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          modal.classList.remove("open");
+        }
       });
     </script>
   </body>

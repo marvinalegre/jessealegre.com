@@ -31,8 +31,6 @@
         gap: 2rem;
         align-items: flex-start;
 
-        padding-top: 7%;
-        padding-bottom: 7%;
         padding-left: 15%;
         padding-right: 15%;
       }
@@ -53,11 +51,11 @@
         line-height: 1.2rem;
       }
 
-      .back-button {
-        position: fixed;
-        top: 2rem;
-        left: 2rem;
+      nav {
+        padding: 1rem 5rem;
+      }
 
+      .back-button {
         width: 45px;
         height: 45px;
 
@@ -80,8 +78,6 @@
       @media (max-width: 1024px) {
         .content {
           flex-direction: column;
-
-          padding: 5rem 4rem 4rem;
         }
 
         .content img {
@@ -95,29 +91,43 @@
           line-height: 2rem;
         }
 
-        .back-button {
-          top: 1rem;
-          left: 1rem;
+        nav {
+          padding: 1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content img {
+          width: 100%;
+          max-width: 320px;
+          align-self: center;
+        }
+
+        .content {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
         }
       }
     </style>
   </head>
   <body class="hero loading">
-    <a class="back-button" href="/">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="m15 18-6-6 6-6" />
-      </svg>
-    </a>
+    <nav>
+      <a class="back-button" href="/">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </a>
+    </nav>
 
     <main class="content">
       <img src="./images/profile-picture.jpeg" />

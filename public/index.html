@@ -5,11 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jesse Alegre</title>
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-
     <style>
       body {
         font-family: Arial;
@@ -31,7 +26,7 @@
         background-repeat: no-repeat;
 
         opacity: 0;
-        transition: opacity 1s ease;
+        transition: opacity 2s ease;
       }
 
       .bg1 {
@@ -165,9 +160,10 @@
 
     <script>
       const images = [
-        "./images/background1.jpg",
-        "./images/background2.jpg",
-        "./images/background3.jpg",
+        "./images/background1.avif",
+        "./images/background2.avif",
+        "./images/background3.avif",
+        "./images/background4.avif",
       ];
 
       const bg1 = document.querySelector(".bg1");
@@ -194,6 +190,18 @@
 
         showingBg1 = !showingBg1;
       }, 5000);
+
+      async function preloadImages() {
+        for (const src of images) {
+          await new Promise((resolve) => {
+            const img = new Image();
+            img.onload = resolve;
+            img.onerror = resolve;
+            img.src = src;
+          });
+        }
+      }
+      preloadImages();
     </script>
   </body>
 </html>

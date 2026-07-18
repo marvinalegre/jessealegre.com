@@ -11,6 +11,14 @@
         margin: 0;
       }
 
+      body.loading {
+        visibility: hidden;
+      }
+
+      body.loaded {
+        visibility: visible;
+      }
+
       .hero {
         position: relative;
         min-height: 100vh;
@@ -122,7 +130,7 @@
       }
     </style>
   </head>
-  <body class="hero">
+  <body class="hero loading">
     <div class="bg bg1"></div>
     <div class="bg bg2"></div>
 
@@ -159,6 +167,13 @@
     </div>
 
     <script>
+      const img = new Image();
+      img.src = "./images/background1.avif";
+      img.addEventListener("load", () => {
+        document.body.classList.remove("loading");
+        document.body.classList.add("loaded");
+      });
+
       const images = [
         "./images/background1.avif",
         "./images/background2.avif",

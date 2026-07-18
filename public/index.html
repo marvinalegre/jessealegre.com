@@ -17,11 +17,25 @@
       }
 
       .hero {
-        background-image: url("./images/background.jpg");
-        background-size: cover; /* Fill the element */
-        background-position: center; /* Center the image */
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .bg {
+        position: absolute;
+        inset: 0;
+
+        background-size: cover;
+        background-position: center;
         background-repeat: no-repeat;
-        min-height: 400px;
+
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      .bg1 {
+        opacity: 1;
       }
 
       header {
@@ -30,6 +44,12 @@
         align-items: center;
 
         padding: 0 2rem;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        color: white;
       }
 
       h1 {
@@ -108,34 +128,72 @@
     </style>
   </head>
   <body class="hero">
-    <header>
-      <h1>jessealegre.com</h1>
+    <div class="bg bg1"></div>
+    <div class="bg bg2"></div>
 
-      <div class="social-links">
-        <a href="https://www.instagram.com/jessartcam"
-          ><i class="fa-brands fa-instagram"></i
-        ></a>
-        <a href="https://www.facebook.com/jessealegre"
-          ><i class="fa-brands fa-facebook"></i
-        ></a>
+    <div class="content">
+      <header>
+        <h1>jessealegre.com</h1>
+
+        <div class="social-links">
+          <a href="https://www.instagram.com/jessartcam"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a href="https://www.facebook.com/jessealegre"
+            ><i class="fa-brands fa-facebook"></i
+          ></a>
+        </div>
+      </header>
+
+      <div class="line-container">
+        <hr class="left-hr" />
+        <span class="square"></span>
       </div>
-    </header>
 
-    <div class="line-container">
-      <hr class="left-hr" />
-      <span class="square"></span>
+      <nav class="side-nav">
+        <a href="/profile" class="o">Profile</a>
+        <a href="#" style="padding-top: 1.2rem; opacity: 85%">Portfolio</a>
+        <a href="/food" class="o">Food</a>
+        <a href="/product" class="o">Product</a>
+        <a href="/lifestyle" class="o">Lifestyle</a>
+        <a href="#" class="o">Travel</a>
+        <a href="#" class="o">Landscape</a>
+        <a href="#" class="o">Architectural</a>
+        <a href="/contact" style="padding-top: 1.2rem; opacity: 85%">Contact</a>
+      </nav>
     </div>
 
-    <nav class="side-nav">
-      <a href="/profile" class="o">Profile</a>
-      <a href="#" style="padding-top: 1.2rem; opacity: 85%">Portfolio</a>
-      <a href="/food" class="o">Food</a>
-      <a href="/product" class="o">Product</a>
-      <a href="/lifestyle" class="o">Lifestyle</a>
-      <a href="#" class="o">Travel</a>
-      <a href="#" class="o">Landscape</a>
-      <a href="#" class="o">Architectural</a>
-      <a href="/contact" style="padding-top: 1.2rem; opacity: 85%">Contact</a>
-    </nav>
+    <script>
+      const images = [
+        "./images/background1.jpg",
+        "./images/background2.jpg",
+        "./images/background3.jpg",
+      ];
+
+      const bg1 = document.querySelector(".bg1");
+      const bg2 = document.querySelector(".bg2");
+
+      let currentImage = 0;
+      let showingBg1 = true;
+
+      // Initial image
+      bg1.style.backgroundImage = `url("${images[currentImage]}")`;
+
+      setInterval(() => {
+        currentImage = (currentImage + 1) % images.length;
+
+        const visible = showingBg1 ? bg1 : bg2;
+        const hidden = showingBg1 ? bg2 : bg1;
+
+        // Load next image into the hidden layer
+        hidden.style.backgroundImage = `url("${images[currentImage]}")`;
+
+        // Fade
+        hidden.style.opacity = "1";
+        visible.style.opacity = "0";
+
+        showingBg1 = !showingBg1;
+      }, 5000);
+    </script>
   </body>
 </html>

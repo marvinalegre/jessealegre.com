@@ -224,7 +224,9 @@
         img.addEventListener("click", () => {
           currentIndex = Number(img.src.split("/").pop().split(".")[0]);
 
-          modalImage.src = img.src.replace("square", "full");
+          modalImage.src = img.src
+            .replace("square", "full")
+            .replace("jpeg", "avif");
           modal.classList.add("open");
 
           const nextBtn = document.getElementById("nextBtn");
@@ -240,8 +242,8 @@
             }
 
             modalImage.src = modalImage.src.replace(
-              /(\d+)\.jpeg$/,
-              (_, n) => `${currentIndex}.jpeg`,
+              /(\d+)\.avif$/,
+              `${currentIndex}.avif`,
             );
           };
 
@@ -255,8 +257,8 @@
             }
 
             modalImage.src = modalImage.src.replace(
-              /(\d+)\.jpeg$/,
-              (_, n) => `${currentIndex}.jpeg`,
+              /(\d+)\.avif$/,
+              `${currentIndex}.avif`,
             );
           };
         });

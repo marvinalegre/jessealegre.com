@@ -6,10 +6,17 @@
     <title>Jesse Alegre</title>
 
     <style>
-      body {
-        font-family: Arial;
-        margin: 0;
+      * {
+        box-sizing: border-box;
+      }
 
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+
+      body {
         background-color: #dbdbdb;
       }
 
@@ -27,17 +34,16 @@
       }
 
       .content {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: 2rem;
-        row-gap: 4rem;
-        padding: 1rem 4rem 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+
+        padding: 0 60px 60px 60px;
       }
 
       .content img {
-        flex: 1 1 250px;
         width: 100%;
-        height: 250px;
+        aspect-ratio: 1;
         object-fit: cover;
       }
 

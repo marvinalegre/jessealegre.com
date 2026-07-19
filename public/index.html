@@ -188,6 +188,11 @@
         padding: 0.9rem 2rem;
       }
 
+      #menuBtn {
+        display: none;
+        padding: 2rem;
+      }
+
       @media (max-width: 768px) {
         .line-container {
           width: 90%;
@@ -203,6 +208,10 @@
 
         footer {
           display: flex;
+        }
+
+        #menuBtn {
+          display: block;
         }
 
         .side-nav-slider {
@@ -250,6 +259,8 @@
           <span class="square"></span>
         </div>
 
+        <i id="menuBtn" class="fa-solid fa-bars" style="font-size: 1.45rem"></i>
+
         <nav class="side-nav">
           <a href="/profile" class="o">Profile</a>
           <a href="#" style="padding-top: 1.2rem; opacity: 85%">Portfolio</a>
@@ -281,7 +292,9 @@
       </main>
 
       <footer>
-        <i id="menuBtn" class="fa-solid fa-bars" style="font-size: 1.45rem"></i>
+        <!-- filler -->
+        <div></div>
+
         <div class="social-links">
           <a href="https://www.instagram.com/jessartcam"
             ><i class="fa-brands fa-instagram"></i

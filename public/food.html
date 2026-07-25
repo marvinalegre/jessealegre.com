@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jesse Alegre</title>
 
+    <link rel="preload" href="./images/food/full/1.avif" as="image" />
+    <link rel="preload" href="./images/food/full/2.avif" as="image" />
+    <link rel="preload" href="./images/food/full/3.avif" as="image" />
+    <link rel="preload" href="./images/food/full/4.avif" as="image" />
+    <link rel="preload" href="./images/food/full/5.avif" as="image" />
+    <link rel="preload" href="./images/food/full/6.avif" as="image" />
+    <link rel="preload" href="./images/food/full/7.avif" as="image" />
+    <link rel="preload" href="./images/food/full/8.avif" as="image" />
+
     <style>
       * {
         box-sizing: border-box;
@@ -18,14 +27,6 @@
 
       body {
         background-color: #dbdbdb;
-      }
-
-      body.loading {
-        visibility: hidden;
-      }
-
-      body.loaded {
-        visibility: visible;
       }
 
       p {
@@ -140,7 +141,7 @@
       }
     </style>
   </head>
-  <body class="loading">
+  <body>
     <nav>
       <a class="back-button" href="/">
         <svg
@@ -209,67 +210,70 @@
     </div>
 
     <script>
-      window.addEventListener("load", () => {
-        document.body.classList.remove("loading");
-        document.body.classList.add("loaded");
-      });
-
       const modal = document.getElementById("modal");
       const modalImage = document.getElementById("modalImage");
 
       let currentIndex = 0;
       const totalImages = 20;
 
-      const main = document.querySelector("main");
-      for (let i = 9; i <= totalImages; i++) {
-        const img = document.createElement("img");
-        img.src = `./images/food/full/${i}.avif`;
-        main.appendChild(img);
-      }
-
-      document.querySelectorAll(".content img").forEach((img) => {
-        img.addEventListener("click", () => {
-          currentIndex = Number(img.src.split("/").pop().split(".")[0]);
-
-          modalImage.src = img.src
-            .replace("square", "full")
-            .replace("jpeg", "avif");
-          modal.classList.add("open");
-
-          const nextBtn = document.getElementById("nextBtn");
-          const prevBtn = document.getElementById("prevBtn");
-
-          nextBtn.onclick = (e) => {
-            e.stopPropagation();
-
-            currentIndex++;
-
-            if (currentIndex > totalImages) {
-              currentIndex = 1;
-            }
-
-            modalImage.src = modalImage.src.replace(
-              /(\d+)\.avif$/,
-              `${currentIndex}.avif`,
-            );
-          };
-
-          prevBtn.onclick = (e) => {
-            e.stopPropagation();
-
-            currentIndex--;
-
-            if (currentIndex < 1) {
-              currentIndex = totalImages;
-            }
-
-            modalImage.src = modalImage.src.replace(
-              /(\d+)\.avif$/,
-              `${currentIndex}.avif`,
-            );
-          };
-        });
+      const img8 = new Image();
+      img8.src = "./images/food/full/8.avif";
+      img8.addEventListener("load", () => {
+        const main = document.querySelector("main");
+        for (let i = 9; i <= totalImages; i++) {
+          const img = document.createElement("img");
+          img.src = `./images/food/full/${i}.avif`;
+          img.addEventListener("load", setupImageModal());
+          main.appendChild(img);
+        }
       });
+
+      function setupImageModal() {
+        document.querySelectorAll(".content img").forEach((img) => {
+          img.addEventListener("click", () => {
+            currentIndex = Number(img.src.split("/").pop().split(".")[0]);
+
+            modalImage.src = img.src
+              .replace("square", "full")
+              .replace("jpeg", "avif");
+            modal.classList.add("open");
+
+            const nextBtn = document.getElementById("nextBtn");
+            const prevBtn = document.getElementById("prevBtn");
+
+            nextBtn.onclick = (e) => {
+              e.stopPropagation();
+
+              currentIndex++;
+
+              if (currentIndex > totalImages) {
+                currentIndex = 1;
+              }
+
+              modalImage.src = modalImage.src.replace(
+                /(\d+)\.avif$/,
+                `${currentIndex}.avif`,
+              );
+            };
+
+            prevBtn.onclick = (e) => {
+              e.stopPropagation();
+
+              currentIndex--;
+
+              if (currentIndex < 1) {
+                currentIndex = totalImages;
+              }
+
+              modalImage.src = modalImage.src.replace(
+                /(\d+)\.avif$/,
+                `${currentIndex}.avif`,
+              );
+            };
+          });
+        });
+      }
+      setupImageModal();
 
       modal.addEventListener("click", () => {
         modal.classList.remove("open");

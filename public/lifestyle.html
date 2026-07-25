@@ -218,7 +218,14 @@
       const modalImage = document.getElementById("modalImage");
 
       let currentIndex = 0;
-      const totalImages = 8;
+      const totalImages = 28;
+
+      const main = document.querySelector("main");
+      for (let i = 9; i <= totalImages; i++) {
+        const img = document.createElement("img");
+        img.src = `./images/lifestyle/full/${i}.avif`;
+        main.appendChild(img);
+      }
 
       document.querySelectorAll(".content img").forEach((img) => {
         img.addEventListener("click", () => {

@@ -312,18 +312,17 @@
 
     <script>
       const img = new Image();
-      img.src = "./images/background1.avif";
+      img.src = "./images/backgrounds/1.avif";
       img.addEventListener("load", () => {
         document.body.classList.remove("loading");
         document.body.classList.add("loaded");
       });
 
-      const images = [
-        "./images/background1.avif",
-        "./images/background2.avif",
-        "./images/background3.avif",
-        "./images/background4.avif",
-      ];
+      const bgCount = 6;
+      const images = [];
+      for (let i = 1; i <= bgCount; i++) {
+        images.push(`./images/backgrounds/${i}.avif`);
+      }
 
       const bg1 = document.querySelector(".bg1");
       const bg2 = document.querySelector(".bg2");

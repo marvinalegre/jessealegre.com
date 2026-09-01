@@ -49,7 +49,7 @@ async function preloadImages() {
 preloadImages();
 
 const menuBtn = document.getElementById("menuBtn");
-const sideNav = document.getElementById("sideNav");
+const sideNav = document.querySelector(".side-nav");
 const overlay = document.getElementById("overlay");
 const h1 = document.querySelector("h1");
 const hr = document.querySelector("hr");

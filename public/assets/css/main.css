@@ -18,10 +18,6 @@ body.loaded {
   visibility: visible;
 }
 
-main {
-  flex: 1;
-}
-
 .bg {
   position: absolute;
   inset: 0;
@@ -105,7 +101,6 @@ h1 {
   transform: translate(50%, -50%);
 }
 
-.side-nav-slider,
 .side-nav {
   width: 220px;
 
@@ -121,11 +116,6 @@ h1 {
   box-sizing: border-box;
 }
 
-.side-nav-slider {
-  visibility: hidden;
-}
-
-.side-nav-slider a,
 .side-nav a {
   color: black;
   text-decoration: none;
@@ -186,10 +176,6 @@ footer {
     display: none;
   }
 
-  .side-nav {
-    display: none;
-  }
-
   footer {
     display: flex;
   }
@@ -198,9 +184,7 @@ footer {
     display: block;
   }
 
-  .side-nav-slider {
-    visibility: visible;
-
+  .side-nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -213,7 +197,7 @@ footer {
     z-index: 1000;
   }
 
-  .side-nav-slider.open {
+  .side-nav.open {
     transform: translateX(0);
   }
 

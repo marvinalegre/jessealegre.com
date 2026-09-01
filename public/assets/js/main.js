@@ -52,8 +52,13 @@ const menuBtn = document.getElementById("menuBtn");
 const sideNav = document.querySelector(".side-nav");
 const overlay = document.getElementById("overlay");
 const h1 = document.querySelector("h1");
+const header = document.querySelector("header");
 const hr = document.querySelector("hr");
 const square = document.querySelector(".square");
+
+if (window.innerHeight < sideNav.offsetHeight + header.offsetHeight) {
+  sideNav.style.height = window.innerHeight - header.offsetHeight;
+}
 
 function openMenu() {
   sideNav.classList.add("open");

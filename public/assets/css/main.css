@@ -103,13 +103,9 @@ h1 {
 
 .side-nav {
   width: 220px;
+  overflow-y: auto;
 
   background-color: rgba(254, 200, 49, 0.52);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.9rem;
 
   padding: 2rem;
   padding-right: 0;
@@ -122,9 +118,15 @@ h1 {
   font-size: 1.6rem;
   font-weight: normal;
 
+  display: block;
   padding-top: 0.4rem;
   padding-bottom: 0.4rem;
   padding-left: 0.1rem;
+}
+
+.o {
+  margin-top: 0.5rem;
+  background-color: #f2c831;
 }
 
 .overlay {
@@ -146,10 +148,6 @@ h1 {
 .overlay.show {
   opacity: 1;
   visibility: visible;
-}
-
-.o {
-  background-color: #f2c831;
 }
 
 footer {
@@ -190,6 +188,10 @@ footer {
     left: 0;
 
     height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
     transform: translateX(-100%);
     transition: transform 300ms ease;

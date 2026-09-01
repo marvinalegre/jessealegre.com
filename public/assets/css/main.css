@@ -64,6 +64,10 @@ h1 {
 }
 
 .social-links {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+
   display: flex;
   gap: 1rem;
 }
@@ -211,5 +215,11 @@ footer {
 
   .side-nav-slider.open {
     transform: translateX(0);
+  }
+
+  .social-links {
+    top: auto;
+    bottom: 2rem;
+    right: 2rem;
   }
 }

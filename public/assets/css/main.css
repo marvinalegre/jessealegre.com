@@ -31,12 +31,6 @@ body {
 }
 
 header {
-  flex-shrink: 0;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
   padding: 0 2rem;
 }
 
@@ -107,7 +101,6 @@ h1 {
 
   padding: 2rem;
   padding-right: 0;
-  box-sizing: border-box;
 }
 
 .side-nav a {
@@ -148,19 +141,14 @@ h1 {
   visibility: visible;
 }
 
-footer {
-  flex-shrink: 0;
-
-  display: none;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 0.9rem 2rem;
-}
-
 #menuBtn {
   display: none;
   padding: 2rem;
+  border: none;
+
+  background: none;
+
+  color: white;
 }
 
 .spinner-wrap {
@@ -216,14 +204,6 @@ footer {
 @media (max-width: 768px) {
   .line-container {
     width: 90%;
-  }
-
-  header .social-links {
-    display: none;
-  }
-
-  footer {
-    display: flex;
   }
 
   #menuBtn {

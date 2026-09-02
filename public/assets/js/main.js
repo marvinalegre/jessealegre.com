@@ -7,14 +7,12 @@ if (bg.complete) {
   i++;
   startTheShow(1);
 } else {
-  // TODO: show a spinner here
   await sleep(1700);
   if (bg.complete) {
     loadedBackgrounds.push(i);
     i++;
     startTheShow(1);
   } else {
-    // TODO: show a spinner here
     bg.src = "";
     bg = loadBackground("fallback");
     bg.addEventListener("load", () => {
@@ -22,6 +20,11 @@ if (bg.complete) {
       startTheShow("fallback");
     });
   }
+}
+
+function hideSpinner() {
+  document.querySelector(".content").style.visibility = "visible";
+  document.querySelector(".spinner-wrap").remove();
 }
 
 function sleep(ms) {
@@ -70,6 +73,8 @@ function hydrate() {
 }
 
 function startTheShow(name) {
+  hideSpinner();
+
   const bg1 = document.querySelector(".bg1");
   const bg2 = document.querySelector(".bg2");
 

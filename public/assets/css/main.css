@@ -216,10 +216,8 @@ h1 {
     left: 0;
 
     height: 100dvh;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
 
     transform: translateX(-100%);
     transition: transform 300ms ease;
